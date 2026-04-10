@@ -1,0 +1,132 @@
+:root {
+    --primary: #222831;
+    --secondary: #393E46;
+    --side-color: #00ADB5;
+    --light: #00ADB5;
+
+    font-family: "SN Pro", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/*welcome text*/
+.bonjour {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    font-size: 380px;
+    color: white;
+    opacity: 0.03;
+    font-family: "Sansation", sans-serif;
+    font-weight: 700;
+    pointer-events: none;
+    /* Permet de cliquer à travers le texte */
+    white-space: nowrap;
+    /* Évite le retour à la ligne */
+}
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background-color: var(--primary);
+    color: white;
+
+}
+
+.connexion {
+    text-align: center;
+
+
+}
+
+.login-container {
+    width: 450px;
+    margin: 100px auto;
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-top: 25px;
+    padding-bottom: 30px;
+    background-color: rgba(57, 62, 70, 0.6);
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    border: solid 1px white;
+}
+
+.input-name {
+    margin-bottom: 17px;
+    display: flex;
+    flex-direction: column;
+    background-color: none;
+
+
+}
+
+.input-rectangle {
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+    border-bottom: 2px solid white;
+    padding: 3px 0;
+    padding-bottom: 6px;
+    opacity: 0.5;
+    color: white;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    outline: none;
+
+}
+
+.input-rectangle:hover {
+    opacity: 0.8;
+    transition: 0.3s;
+    transform: translateY(-2px);
+
+}
+
+.button-submit {
+    width: 320px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: rgb(206, 206, 206);
+    border-radius: 30px;
+    border: none;
+    color: black;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button-submit:hover {
+    background-color: white;
+    transition: 0.3s;
+    transform: translateY(-2px);
+
+}
+
+.pos-button {
+
+
+    text-align: center;
+
+}
+
+
+
+p {
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}

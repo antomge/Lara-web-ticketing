@@ -1,0 +1,236 @@
+/* =========================
+   PAGE TICKETS — Layout Kanban
+========================= */
+
+/* Grille 3 colonnes (Ouverts / En cours / Fermés) */
+.kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+}
+
+/* Chaque colonne */
+.kanban__column {
+    background-color: #f4f7f7;
+    padding: 18px;
+    border-radius: var(--radius);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Titre de colonne */
+.kanban__columnTitle {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+}
+
+.tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.tickets-table th, .tickets-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.tickets-table thead {
+    background-color: var(--backs);
+    color: var(--primary);
+}
+
+.td-title {
+    font-weight: 700;
+    color: #333;
+}
+
+/* Badge de statut personnalisé */
+.status-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.status--open { background: #e3f2fd; color: #1976d2; }
+.status--progress { background: #fff3e0; color: #f57c00; }
+
+
+/* =========================
+   Cartes de tickets
+========================= */
+
+.ticket {
+    background: white;
+    padding: 15px;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid var(--accent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.ticket:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Modifier la couleur de la bordure selon l'état */
+.ticket--inProgress {
+    border-left-color: #ffa500; /* Orange pour "En cours" */
+}
+
+.ticket--closed {
+    border-left-color: #28a745; /* Vert pour "Fermés" */
+    opacity: 0.75; /* Légère transparence pour indiquer que c'est fermé */
+}
+
+/* Titre du ticket */
+.ticket__title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Description du ticket */
+.ticket__desc {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #666;
+}
+
+/* =========================
+   Tags de priorité / statut
+========================= */
+
+.ticket__tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Tag par défaut (neutre) */
+.ticket__tag {
+    background-color: var(--backs);
+    color: var(--secondary);
+}
+
+/* Priorité Haute (rouge) */
+.ticket__tag--high {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+/* Priorité Moyenne (orange) */
+.ticket__tag--medium {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+/* Priorité Basse (bleu) */
+.ticket__tag--low {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+/* Résolu (vert) */
+.ticket__tag--resolved {
+    background-color: #e8f5e9;
+    color: #388e3c;
+}
+
+/* =========================
+   Bouton "Voir plus"
+========================= */
+.view-more-link{
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+
+}   
+
+/* =========================
+  style des filtres     
+========================= */
+
+/* Style simple pour les filtres (select) */
+.filter-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.filter-container label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.filter-container select {
+  padding: 6px 28px 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  background-color: #fff;
+  color: #333;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+
+  /* petite ombre légère */
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.filter-container select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
+}
+
+.filter-container select:hover {
+  border-color: #9ca3af;
+}
+
+
+
+/* =========================
+   Lien actif dans la sidebar
+========================= */
+
+/* Pour indiquer que la page Tickets est active */
+.sidebar__link--active {
+    background-color: var(--accent) !important;
+    opacity: 1 !important;
+    transform: translateX(4px);
+}
+
+/* =========================
+   Responsive (optionnel, pour mobile)
+========================= */
+
+@media (max-width: 1024px) {
+    .kanban {
+        grid-template-columns: 1fr; /* 1 colonne sur mobile */
+    }
+    
+    .kanban__column {
+        min-height: auto; /* Supprime la hauteur fixe */
+    }
+}

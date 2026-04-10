@@ -1,0 +1,28 @@
+
+.titanic {
+    display: none !important;
+}
+
+.error-text {
+    font-size: 0.82rem;
+    color: #b23b2c;
+    background: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: #1f6f54;
+    color: #fff8f2;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 16px 30px rgba(31, 111, 84, 0.25);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}

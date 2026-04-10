@@ -1,0 +1,393 @@
+/* =========================
+   Design tokens
+========================= */
+:root {
+  --primary: #222831;
+  --secondary: #2e353f;
+
+  --accent: #00adb5;
+  --accent-dark: #008a8f;
+
+  --white: #ffffff;
+  --bg: #d7e3e4;
+
+  --radius: 10px;
+  --shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --transition: 0.2s ease;
+
+  --sidebar-w: 250px;
+  --topbar-h: 60px;
+
+  font-family: "SN Pro", sans-serif;
+  font-optical-sizing: auto;
+}
+
+/* =========================
+   Reset / base
+========================= */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  padding-top: var(--topbar-h);
+  padding-left: var(--sidebar-w);
+}
+
+/* =========================
+   Sidebar
+========================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--sidebar-w);
+  padding: 20px 12px;
+  background: var(--primary);
+  z-index: 1000;
+}
+
+.sidebar__link--active {
+    background-color: var(--accent) !important;
+    opacity: 1 !important;
+    transform: translateX(4px);
+}
+
+.sidebar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.sidebar__sectionTitle {
+  margin: 18px 0 8px;
+  padding: 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.sidebar__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px ;
+  border-radius: 8px;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.9;
+  transition: background var(--transition), opacity var(--transition), transform var(--transition);
+}
+
+.sidebar__link:hover {
+
+
+  background: rgba(0, 173, 181, 0.22);
+  transform: translateX(4px);
+}
+
+/* =========================
+   Topbar
+========================= */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.topbar__search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50px;
+  padding: 6px 12px;
+}
+
+.topbar__searchInput {
+  width: 320px;
+  border: none;
+  outline: none;
+  padding: 6px 4px;
+}
+
+.topbar__searchBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem; /*se base sur la taille de base du navigateur*/
+}
+
+.topbar__profile {
+  position: fixed;
+  top: 13px;
+  right: 20px;
+}
+
+.topbar__profileImg {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+}
+
+/* =========================
+   Page layout
+========================= */
+.page { padding: 20px; } /*decale tout a gauche*/
+
+.page__subTopbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 10px 0 20px;
+}
+
+.page__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #000;
+}
+
+.page__cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page__ctaLabel {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================
+   Grid & cards
+========================= */
+.grid {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.grid--3 > .card { flex: 1; }
+
+.grid--2 > .card { flex: 1; }
+.card--wide { flex: 0 0 60%; }
+.card--side { flex: 0 0 38.5%; }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.card:hover { transform: translateY(-3px); }
+
+.card__title {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.card__number {
+  font-size: 2.5em;
+  font-weight: 500;
+  margin: 14px 0;
+}
+
+.card__link {
+  text-decoration: none;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+/* =========================
+   Lists (scroll)
+========================= */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list--scroll {
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 8px;
+}
+
+.list__item {
+  margin: 0;
+  padding: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 15px;
+  color: #333;
+}
+
+/* =========================
+   Buttons
+========================= */
+.btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: background var(--transition);
+  font-weight: 700;
+}
+
+.btn--icon {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  color: var(--white);
+  background: var(--accent);
+}
+
+.btn--icon:hover { background: #007f83; }
+
+.btn--primary {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--white);
+}
+
+.btn--primary:hover { background: var(--accent-dark); }
+
+/* =========================
+   Modal
+========================= */
+.modal {
+  display: none;            /* fermé par défaut */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal.is-open { display: flex; }
+
+.modal__content {
+  width: min(520px, calc(100% - 40px));
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal__close {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 28px;
+  color: #999;
+}
+
+/* =========================
+   Forms
+========================= */
+.field { margin-bottom: 14px; }
+
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.field__input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  outline: none;
+}
+
+textarea.field__input {
+  resize: none;
+  min-height: 100px;
+}
+
+
+
+/* =========================
+   Stats Widget (Barres de progression)
+========================= */
+
+/* Conteneur global des stats */
+.stat-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espace entre chaque groupe de barre */
+    padding-top: 10px;
+}
+
+/* Une ligne complète (texte + barre) */
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Espace entre le texte et la barre */
+}
+
+/* Ligne du haut avec le Label et le Pourcentage */
+.stat-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.stat-percent {
+    font-weight: 700;
+}
+
+/* Fond gris de la barre */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #eee;
+    border-radius: 99px;
+    overflow: hidden; /* Important pour que la barre colorée ne dépasse pas les coins arrondis */
+}
+
+/* La partie colorée qui se remplit */
+.progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s ease-in-out; /* Petite animation si la largeur change */
+}
